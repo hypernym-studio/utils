@@ -1,5 +1,5 @@
 import { mkdir as makedir } from 'node:fs/promises'
-import { isString, isURL } from '@'
+import { isString, isURL } from '#is'
 
 export type MakeDirPath = string | URL
 

@@ -1,7 +1,7 @@
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { mkdir, writeFile as writefile } from 'node:fs/promises'
-import { isURL } from '@'
+import { isURL } from '#is'
 
 export type WritePath = string | URL
 
@@ -27,8 +27,3 @@ export async function write(
 
   await writefile(path, data, options)
 }
-
-/**
- * @deprecated Use `write` instead.
- */
-export const writeFile = write

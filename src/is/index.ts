@@ -1,5 +1,5 @@
-import { toString } from '@/base'
-import type { Primitive } from '@/types'
+import { toString } from '#base'
+import type { Primitive } from '#types'
 
 /**
  * Checks if the code is running in the browser.
@@ -12,7 +12,7 @@ import type { Primitive } from '@/types'
  * isBrowser // true
  * ```
  */
-export const isBrowser = typeof window !== 'undefined'
+export const isBrowser: boolean = typeof window !== 'undefined'
 
 /**
  * Returns a boolean if the given value is a `null`.
@@ -25,7 +25,9 @@ export const isBrowser = typeof window !== 'undefined'
  * isNull(null) // true
  * ```
  */
-export const isNull = (v: any): v is null => v === null
+export function isNull(v: any): v is null {
+  return v === null
+}
 
 /**
  * Returns a boolean if the given value is a `undefined`.
@@ -38,7 +40,9 @@ export const isNull = (v: any): v is null => v === null
  * isUndefined(undefined) // true
  * ```
  */
-export const isUndefined = (v: any): v is undefined => typeof v === 'undefined'
+export function isUndefined(v: any): v is undefined {
+  return typeof v === 'undefined'
+}
 
 /**
  * Returns a boolean if the given value is a `string`.
@@ -51,7 +55,9 @@ export const isUndefined = (v: any): v is undefined => typeof v === 'undefined'
  * isString('@hypernym/utils') // true
  * ```
  */
-export const isString = (v: any): v is string => typeof v === 'string'
+export function isString(v: any): v is string {
+  return typeof v === 'string'
+}
 
 /**
  * Returns a boolean if the given value is an empty `string`.
@@ -64,8 +70,9 @@ export const isString = (v: any): v is string => typeof v === 'string'
  * isStringEmpty('') // true
  * ```
  */
-export const isStringEmpty = (v: any): v is string =>
-  isString(v) && v.trim().length === 0
+export function isStringEmpty(v: any): v is string {
+  return isString(v) && v.trim().length === 0
+}
 
 /**
  * Returns a boolean if the given value is a `boolean`.
@@ -78,7 +85,9 @@ export const isStringEmpty = (v: any): v is string =>
  * isBoolean(true) // true
  * ```
  */
-export const isBoolean = (v: any): v is boolean => typeof v === 'boolean'
+export function isBoolean(v: any): v is boolean {
+  return typeof v === 'boolean'
+}
 
 /**
  * Returns a boolean if the given value is a `true`.
@@ -91,7 +100,9 @@ export const isBoolean = (v: any): v is boolean => typeof v === 'boolean'
  * isTrue(true) // true
  * ```
  */
-export const isTrue = (v: any): v is true => v === true
+export function isTrue(v: any): v is true {
+  return v === true
+}
 
 /**
  * Returns a boolean if the given value is a `false`.
@@ -104,7 +115,9 @@ export const isTrue = (v: any): v is true => v === true
  * isFalse(false) // true
  * ```
  */
-export const isFalse = (v: any): v is false => v === false
+export function isFalse(v: any): v is false {
+  return v === false
+}
 
 /**
  * Returns a boolean if the given value is a `number`.
@@ -117,8 +130,9 @@ export const isFalse = (v: any): v is false => v === false
  * isNumber(33) // true
  * ```
  */
-export const isNumber = (v: any): v is number =>
-  typeof v === 'number' && !isNaN(v)
+export function isNumber(v: any): v is number {
+  return typeof v === 'number' && !isNaN(v)
+}
 
 /**
  * Returns a boolean if the given value is a `array`.
@@ -131,7 +145,9 @@ export const isNumber = (v: any): v is number =>
  * isArray([]) // true
  * ```
  */
-export const isArray = (v: any): v is any[] => Array.isArray(v)
+export function isArray(v: any): v is any[] {
+  return Array.isArray(v)
+}
 
 /**
  * Returns a boolean if the given value is an empty `array`.
@@ -144,7 +160,9 @@ export const isArray = (v: any): v is any[] => Array.isArray(v)
  * isArrayEmpty([]) // true
  * ```
  */
-export const isArrayEmpty = (v: any): v is any[] => isArray(v) && v.length === 0
+export function isArrayEmpty(v: any): v is any[] {
+  return isArray(v) && v.length === 0
+}
 
 /**
  * Returns a boolean if the given value is a `object`.
@@ -157,7 +175,9 @@ export const isArrayEmpty = (v: any): v is any[] => isArray(v) && v.length === 0
  * isObject({}) // true
  * ```
  */
-export const isObject = (v: any): v is object => toString(v) === 'Object'
+export function isObject(v: any): v is object {
+  return toString(v) === 'Object'
+}
 
 /**
  * Returns a boolean if the given value is an empty `object`.
@@ -170,8 +190,9 @@ export const isObject = (v: any): v is object => toString(v) === 'Object'
  * isObjectEmpty({}) // true
  * ```
  */
-export const isObjectEmpty = (v: any): v is object =>
-  isObject(v) && Object.keys(v).length === 0
+export function isObjectEmpty(v: any): v is object {
+  return isObject(v) && Object.keys(v).length === 0
+}
 
 /**
  * Returns a boolean if the given value is a `Function`.
@@ -184,8 +205,9 @@ export const isObjectEmpty = (v: any): v is object =>
  * isFunction(() => {}) // true
  * ```
  */
-export const isFunction = (v: any): v is (...args: any[]) => unknown =>
-  v instanceof Function
+export function isFunction(v: any): v is (...args: any[]) => unknown {
+  return typeof v === 'function'
+}
 
 /**
  * Returns a boolean if the given value is a `NaN`.
@@ -198,8 +220,9 @@ export const isFunction = (v: any): v is (...args: any[]) => unknown =>
  * isNaNValue(NaN) // true
  * ```
  */
-export const isNaNValue = (v: any): v is typeof NaN =>
-  typeof v === 'number' && isNaN(v)
+export function isNaNValue(v: any): v is typeof NaN {
+  return typeof v === 'number' && isNaN(v)
+}
 
 /**
  * Returns a boolean if the given value is a `RegExp`.
@@ -212,7 +235,9 @@ export const isNaNValue = (v: any): v is typeof NaN =>
  * isRegExp(/^hypernym/) // true
  * ```
  */
-export const isRegExp = (v: any): v is RegExp => v instanceof RegExp
+export function isRegExp(v: any): v is RegExp {
+  return v instanceof RegExp
+}
 
 /**
  * Returns a boolean if the given value is a `Map`.
@@ -225,7 +250,9 @@ export const isRegExp = (v: any): v is RegExp => v instanceof RegExp
  * isMap(new Map()) // true
  * ```
  */
-export const isMap = (v: any): v is Map<any, any> => v instanceof Map
+export function isMap(v: any): v is Map<any, any> {
+  return v instanceof Map
+}
 
 /**
  * Returns a boolean if the given value is a `WeakMap`.
@@ -238,8 +265,9 @@ export const isMap = (v: any): v is Map<any, any> => v instanceof Map
  * isWeakMap(new WeakMap()) // true
  * ```
  */
-export const isWeakMap = (v: any): v is WeakMap<any, any> =>
-  v instanceof WeakMap
+export function isWeakMap(v: any): v is WeakMap<any, any> {
+  return v instanceof WeakMap
+}
 
 /**
  * Returns a boolean if the given value is a `Set`.
@@ -252,7 +280,9 @@ export const isWeakMap = (v: any): v is WeakMap<any, any> =>
  * isSet(new Set()) // true
  * ```
  */
-export const isSet = (v: any): v is Set<any> => v instanceof Set
+export function isSet(v: any): v is Set<any> {
+  return v instanceof Set
+}
 
 /**
  * Returns a boolean if the given value is a `WeakSet`.
@@ -265,7 +295,9 @@ export const isSet = (v: any): v is Set<any> => v instanceof Set
  * isWeakSet(new WeakSet()) // true
  * ```
  */
-export const isWeakSet = (v: any): v is WeakSet<any> => v instanceof WeakSet
+export function isWeakSet(v: any): v is WeakSet<any> {
+  return v instanceof WeakSet
+}
 
 /**
  * Returns a boolean if the given value is a `symbol`.
@@ -278,7 +310,9 @@ export const isWeakSet = (v: any): v is WeakSet<any> => v instanceof WeakSet
  * isSymbol(Symboly('hypernym')) // true
  * ```
  */
-export const isSymbol = (v: any): v is symbol => toString(v) === 'Symbol'
+export function isSymbol(v: any): v is symbol {
+  return toString(v) === 'Symbol'
+}
 
 /**
  * Returns a boolean if the given value is a `Date`.
@@ -291,8 +325,9 @@ export const isSymbol = (v: any): v is symbol => toString(v) === 'Symbol'
  * isDate(new Date()) // true
  * ```
  */
-export const isDate = (v: any): v is Date =>
-  v instanceof Date && !isNaN(v.valueOf())
+export function isDate(v: any): v is Date {
+  return v instanceof Date && !isNaN(v.valueOf())
+}
 
 /**
  * Returns a boolean if the given value is a `bigint`.
@@ -305,7 +340,9 @@ export const isDate = (v: any): v is Date =>
  * isBigInt(1n) // true
  * ```
  */
-export const isBigInt = (v: any): v is bigint => typeof v === 'bigint'
+export function isBigInt(v: any): v is bigint {
+  return typeof v === 'bigint'
+}
 
 /**
  * Returns a boolean if the given value is a `Infinity`.
@@ -318,8 +355,9 @@ export const isBigInt = (v: any): v is bigint => typeof v === 'bigint'
  * isInfinity(Infinity) // true
  * ```
  */
-export const isInfinity = (v: any): v is number =>
-  v === Infinity || v === -Infinity
+export function isInfinity(v: any): v is number {
+  return v === Infinity || v === -Infinity
+}
 
 /**
  * Returns a boolean if the given value is a `URL`.
@@ -332,7 +370,9 @@ export const isInfinity = (v: any): v is number =>
  * isURL(new URL('https://localhost:3000')) // true
  * ```
  */
-export const isURL = (v: any): v is URL => v instanceof URL
+export function isURL(v: any): v is URL {
+  return v instanceof URL
+}
 
 /**
  * Returns a boolean if the given value is a `Error`.
@@ -345,7 +385,9 @@ export const isURL = (v: any): v is URL => v instanceof URL
  * isError(new Error()) // true
  * ```
  */
-export const isError = (v: any): v is Error => v instanceof Error
+export function isError(v: any): v is Error {
+  return v instanceof Error
+}
 
 /**
  * Returns a boolean if the given value is a `Primitive`.
@@ -358,14 +400,17 @@ export const isError = (v: any): v is Error => v instanceof Error
  * isPrimitive(true) // true
  * ```
  */
-export const isPrimitive = (v: any): v is Primitive =>
-  isString(v) ||
-  isNumber(v) ||
-  isBigInt(v) ||
-  isBoolean(v) ||
-  isSymbol(v) ||
-  isNull(v) ||
-  isUndefined(v)
+export function isPrimitive(v: any): v is Primitive {
+  return (
+    isString(v) ||
+    isNumber(v) ||
+    isBigInt(v) ||
+    isBoolean(v) ||
+    isSymbol(v) ||
+    isNull(v) ||
+    isUndefined(v)
+  )
+}
 
 /**
  * Returns a boolean if the given value is a `Element`.
@@ -378,7 +423,9 @@ export const isPrimitive = (v: any): v is Primitive =>
  * isElement(el) // true
  * ```
  */
-export const isElement = (v: any): v is Element => v instanceof Element
+export function isElement(v: any): v is Element {
+  return v instanceof Element
+}
 
 /**
  * Returns a boolean if the given value is a `HTMLElement`.
@@ -391,8 +438,9 @@ export const isElement = (v: any): v is Element => v instanceof Element
  * isHtmlElement(htmlEl) // true
  * ```
  */
-export const isHtmlElement = (v: any): v is HTMLElement =>
-  v instanceof HTMLElement
+export function isHtmlElement(v: any): v is HTMLElement {
+  return v instanceof HTMLElement
+}
 
 /**
  * Returns a boolean if the given value is a `SVGElement`.
@@ -405,7 +453,9 @@ export const isHtmlElement = (v: any): v is HTMLElement =>
  * isSvgElement(svgEl) // true
  * ```
  */
-export const isSvgElement = (v: any): v is SVGElement => v instanceof SVGElement
+export function isSvgElement(v: any): v is SVGElement {
+  return v instanceof SVGElement
+}
 
 /**
  * Returns a boolean if the given value is a `NodeList`.
@@ -418,7 +468,9 @@ export const isSvgElement = (v: any): v is SVGElement => v instanceof SVGElement
  * isNodeList(document.querySelectorAll('div')) // true
  * ```
  */
-export const isNodeList = (v: any): v is NodeList => v instanceof NodeList
+export function isNodeList(v: any): v is NodeList {
+  return v instanceof NodeList
+}
 
 /**
  * Returns a boolean if the given value is an empty `NodeList`.
@@ -431,8 +483,9 @@ export const isNodeList = (v: any): v is NodeList => v instanceof NodeList
  * isNodeListEmpty(document.querySelectorAll('divs')) // true
  * ```
  */
-export const isNodeListEmpty = (v: any): v is NodeList =>
-  isNodeList(v) && v.length === 0
+export function isNodeListEmpty(v: any): v is NodeList {
+  return isNodeList(v) && v.length === 0
+}
 
 /**
  * Returns a boolean if the given value is a `HTMLCollection`.
@@ -445,8 +498,9 @@ export const isNodeListEmpty = (v: any): v is NodeList =>
  * isHtmlCollection(document.getElementsByClassName('el')) // true
  * ```
  */
-export const isHtmlCollection = (v: any): v is HTMLCollection =>
-  v instanceof HTMLCollection
+export function isHtmlCollection(v: any): v is HTMLCollection {
+  return v instanceof HTMLCollection
+}
 
 /**
  * Returns a boolean if the given value is an empty `HTMLCollection`.
@@ -457,5 +511,6 @@ export const isHtmlCollection = (v: any): v is HTMLCollection =>
  * isHtmlCollectionEmpty(document.getElementsByClassName('els')) // true
  * ```
  */
-export const isHtmlCollectionEmpty = (v: any): v is HTMLCollection =>
-  isHtmlCollection(v) && v.length === 0
+export function isHtmlCollectionEmpty(v: any): v is HTMLCollection {
+  return isHtmlCollection(v) && v.length === 0
+}

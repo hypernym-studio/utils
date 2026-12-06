@@ -1,5 +1,5 @@
 import { cp } from 'node:fs/promises'
-import { isString, isURL } from '@'
+import { isString, isURL } from '#is'
 
 export type CopySource = string | URL
 export type CopyDestination = string | URL
