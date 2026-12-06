@@ -20,9 +20,10 @@
 
 ## Features
 
-- TypeScript friendly
-- Fully tree-shakeable
-- No dependencies
+- Written in TypeScript
+- Built-in Type Declarations
+- Fully Tree-shakeable
+- No External Dependencies
 
 ## Installation
 
@@ -72,8 +73,6 @@ Also, it is possible to download files manually and serve them accordingly.
 
 ## Usage
 
-After installation, import `utils` into your project:
-
 ```ts
 // ESM & TS
 import { isNull, isString, ... } from '@hypernym/utils'
@@ -82,7 +81,7 @@ import { isNull, isString, ... } from '@hypernym/utils'
 import { exists, copy, ... } from '@hypernym/utils/fs'
 
 // Types
-import type { IsAny, RequiredDeep, ... } from '@hypernym/utils'
+import type { IsAny, IsNull, ... } from '@hypernym/utils'
 ```
 
 ## is
@@ -567,38 +566,10 @@ type B = IsNever<number> // false
 type C = IsNever<undefined> // false
 ```
 
-### PartialDeep
-
-Constructs a type by recursively setting all properties as optional.
-
-Use `Partial<T>` for one level.
-
-```ts
-import type { PartialDeep } from '@hypernym/utils'
-
-type PartialObject = PartialDeep<Object>
-
-// Disables recursive mode for arrays and tuples.
-type PartialObject = PartialDeep<Object, { arrays: false }>
-```
-
-### RequiredDeep
-
-Constructs a type by recursively setting all properties as required.
-
-Use `Required<T>` for one level.
-
-```ts
-import type { RequiredDeep } from '@hypernym/utils'
-
-type RequiredObject = RequiredDeep<Object>
-
-// Disables recursive mode for arrays and tuples.
-type RequiredObject = RequiredDeep<Object, { arrays: false }>
-```
-
 ## License
 
-Developed in 🇭🇷 Croatia, © Hypernym Studio.
+Developed in 🇭🇷 Croatia.
 
-Released under the [MIT](LICENSE.txt) license.
+Copyright © Ivo Dolenc.
+
+Licensed under the [MIT](LICENSE.txt) License.
