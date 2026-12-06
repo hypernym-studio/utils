@@ -1,6 +1,6 @@
-import { defineConfig } from '@hypernym/bundler'
+import { defineConfig, type BundlerConfig } from '@hypernym/bundler'
 
-export default defineConfig({
+const config: BundlerConfig = defineConfig({
   entries: [
     { input: './src/index.ts' },
     {
@@ -25,9 +25,11 @@ export default defineConfig({
     { dts: './src/types/index.ts', output: './dist/index.d.ts' },
     {
       input: './src/fs/index.ts',
-      externals: [/^node/, /^@/],
-      paths: [{ find: /^@/, replacement: '../index.js' }],
+      externals: [/^node/, /^#/],
+      paths: [{ find: /^#/, replacement: '../index.js' }],
     },
     { dts: './src/types/fs/index.ts', output: './dist/fs/index.d.ts' },
   ],
 })
+
+export { config as default }
