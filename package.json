@@ -1,7 +1,7 @@
 {
   "name": "@hypernym/utils",
   "version": "3.4.9",
-  "author": "Hypernym Studio",
+  "author": "Ivo Dolenc",
   "description": "A collection of reusable utilities.",
   "license": "MIT",
   "repository": {
@@ -11,6 +11,13 @@
   "homepage": "https://github.com/hypernym-studio/utils",
   "funding": "https://github.com/sponsors/ivodolenc",
   "type": "module",
+  "imports": {
+    "#*": "./src/*.ts",
+    "#base": "./src/base/index.ts",
+    "#fs": "./src/fs/index.ts",
+    "#is": "./src/is/index.ts",
+    "#types": "./src/types/index.ts"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -42,7 +49,7 @@
   ],
   "scripts": {
     "dev:browser": "vite playgrounds/browser",
-    "dev:server": "bun --watch playgrounds/server/main.ts",
+    "dev:server": "node --watch playgrounds/server/main.ts",
     "build": "hyperbundler",
     "test": "vitest -c test/vitest.config.ts",
     "lint": "oxlint",
@@ -51,8 +58,8 @@
     "prepublishOnly": "pnpm build"
   },
   "peerDependencies": {
-    "@types/node": ">=20.0.0",
-    "typescript": ">=5.0.0"
+    "@types/node": ">=24.0.0",
+    "typescript": ">=6.0.0"
   },
   "peerDependenciesMeta": {
     "@types/node": {
@@ -63,14 +70,14 @@
     }
   },
   "devDependencies": {
-    "@hypernym/bundler": "^0.32.2",
-    "@hypernym/changelog": "^0.3.0",
-    "@hypernym/oxlint-config": "^0.1.0",
-    "@hypernym/tsconfig": "^2.7.0",
-    "@types/node": "^25.5.1",
-    "oxfmt": "^0.43.0",
-    "oxlint": "^1.58.0",
-    "typescript": "^5.9.3",
-    "vitest": "^4.1.2"
+    "@hypernym/bundler": "^0.40.0",
+    "@hypernym/changelog": "^0.10.1",
+    "@hypernym/oxfmt-config": "^0.10.0",
+    "@hypernym/oxlint-config": "^0.10.0",
+    "@hypernym/tsconfig": "^3.1.0",
+    "@types/node": "^26.6.11",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
+    "typescript": "^7.0.2"
   }
 }
