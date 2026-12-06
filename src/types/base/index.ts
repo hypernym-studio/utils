@@ -35,4 +35,4 @@ export type Primitive =
  */
 export type BuiltIn = Primitive | Date | RegExp
 
-export * from '@/base'
+export * from '#base'

@@ -1,4 +1,2 @@
-export * from './base'
-export * from './is'
-export * from './partial-deep'
-export * from './required-deep'
+export * from './base/index.ts'
+export * from './is/index.ts'
