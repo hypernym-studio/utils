@@ -1,3 +1,1 @@
-import { defineConfig, defaultConfig } from '@hypernym/oxlint-config'
-
-export default defineConfig(defaultConfig)
+export { default } from '@hypernym/oxlint-config'
